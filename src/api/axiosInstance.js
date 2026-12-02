@@ -6,7 +6,7 @@ export const usePublicApi = axios.create({
         'Content-Type': 'application/json'
     },
     withCredentials: true,
-    timeout: 10000,
+    timeout: 30000,
     timeoutErrorMessage: 'Request timeout',
 })
 
@@ -16,7 +16,7 @@ export const usePrivateApi = axios.create({
         'Content-Type': 'application/json'
     },
     withCredentials: true,
-    timeout: 10000,
+    timeout: 30000,
     timeoutErrorMessage: 'Request timeout',
 })
 
