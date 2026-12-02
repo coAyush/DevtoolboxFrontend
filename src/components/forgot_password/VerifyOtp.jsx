@@ -4,8 +4,9 @@ import LoadingSpinner from "../../util/LoadingSpinner";
 import { toastError, toastSuccess } from "../../util/toat";
 import { ArrowLeft } from "lucide-react";
 import { verifyOtp } from "../../services/landing/VerifyOtp";
+import { step } from "@material-tailwind/react";
 
-const VerifyOtp = ({ setStep, email, onSuccess, seSignUpStep }) => {
+const VerifyOtp = ({ setStep, email, onSuccess, seSignUpStep, step }) => {
     const [otp, setOtp] = useState(["", "", "", "", "", ""]);
     const [isLoading, setIsLoading] = useState(false);
 
@@ -65,7 +66,8 @@ const VerifyOtp = ({ setStep, email, onSuccess, seSignUpStep }) => {
         if (otpValue.length !== 6) return;
         const otpSubmit = {
             otp: otpValue,
-            email: resolvedEmail
+            email: resolvedEmail,
+            isFromPasswordReset: step === 2
         }
         try {
             console.log("Verifying OTP:", otpValue, "for:", resolvedEmail);
@@ -73,10 +75,14 @@ const VerifyOtp = ({ setStep, email, onSuccess, seSignUpStep }) => {
             setIsLoading(false)
 
             if (code == 0) {
-                toastSuccess(status + `\n` + message)
-                console.log(data);
-                const role = data.role.toLowerCase();
-                navigate(`/${role}`)
+                if (step === 2) {
+                    toastSuccess(status + `\n` + message)
+                    setStep(3);
+                } else {
+                    console.log(data);
+                    const role = data.role.toLowerCase();
+                    navigate(`/${role}`)
+                }
             } else {
                 toastError(status + `\n` + message)
             }

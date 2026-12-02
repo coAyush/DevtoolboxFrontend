@@ -33,6 +33,7 @@ const ForgotPassword = () => {
             onBack={() => setStep(1)}
             onSuccess={() => setStep(3)}
             setStep={setStep}
+            step={step}
           />
         )}
 

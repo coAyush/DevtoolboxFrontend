@@ -18,18 +18,16 @@ const BigContainer = ({ title, children, theme = "cyan", value, className = "" }
         bg-slate-900/40
         border
         transition-all duration-300
-        ${
-          theme === "cyan"
-            ? "border-cyan-400/60 shadow-[0_0_30px_rgba(34,211,238,0.25)] sm:shadow-[0_0_40px_rgba(34,211,238,0.35)]"
-            : "border-purple-400/60 shadow-[0_0_30px_rgba(168,85,247,0.25)] sm:shadow-[0_0_40px_rgba(168,85,247,0.35)]"
+        ${theme === "cyan"
+          ? "border-cyan-400/60 shadow-[0_0_30px_rgba(34,211,238,0.25)] sm:shadow-[0_0_40px_rgba(34,211,238,0.35)]"
+          : "border-purple-400/60 shadow-[0_0_30px_rgba(168,85,247,0.25)] sm:shadow-[0_0_40px_rgba(168,85,247,0.35)]"
         }
         ${className}
       `}
     >
       <h2
-        className={`text-xl sm:text-2xl md:text-3xl font-bold text-center mb-4 sm:mb-6 ${
-          theme === "cyan" ? "text-cyan-400" : "text-purple-400"
-        }`}
+        className={`text-xl sm:text-2xl md:text-3xl font-bold text-center mb-4 sm:mb-6 ${theme === "cyan" ? "text-cyan-400" : "text-purple-400"
+          }`}
       >
         {title}
       </h2>
@@ -52,10 +50,9 @@ const BigContainer = ({ title, children, theme = "cyan", value, className = "" }
           font-semibold
           cursor-pointer
           transition-all duration-200
-          ${
-            theme === "cyan"
-              ? "bg-cyan-500 text-slate-950 hover:bg-cyan-400"
-              : "bg-purple-600 text-white hover:bg-purple-500"
+          ${theme === "cyan"
+            ? "bg-cyan-500 text-slate-950 hover:bg-cyan-400"
+            : "bg-purple-600 text-white hover:bg-purple-500"
           }
         `}
       >

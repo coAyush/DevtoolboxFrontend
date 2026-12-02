@@ -1,13 +1,16 @@
 import { useState } from "react";
 import LoadingSpinner from "../../util/LoadingSpinner";
 import { Eye, EyeOff, ArrowLeft } from "lucide-react";
+import { passwordReset } from "../../services/landing/forgotPassword";
+import { toastError, toastSuccess } from "../../util/toat";
+import { useNavigate } from "react-router";
 const ResetPassword = ({ step, setStep, email, onBack }) => {
     const [password, setPassword] = useState("");
     const [retyped, setRetyped] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [show, setShow] = useState(false);
     const [cshow, setCshow] = useState(false);
-
+    const navigate = useNavigate();
     const passwordsMatch = password === retyped;
     const canSubmit =
         password.length > 0 &&
@@ -22,7 +25,7 @@ const ResetPassword = ({ step, setStep, email, onBack }) => {
         }
     };
 
-    const submitData = () => {
+    const submitData = async () => {
         if (!canSubmit) {
             return;
         }
@@ -35,10 +38,20 @@ const ResetPassword = ({ step, setStep, email, onBack }) => {
             retyped
         });
 
-        setTimeout(() => {
-            setIsLoading(false);
-            console.log("Password reset successful");
-        }, 3000);
+        const detail = {
+            email: email,
+            newPassword: password,
+            confirmPassword: retyped
+        }
+        const { code, message, status, data } = await passwordReset(detail);
+        console.log(code + "\n" + message);
+        if (code === 0) {
+            toastSuccess("Password reset successfull" + "\n" + "Navigating to login page");
+            navigate("/login");
+        } else {
+            toastError(message);
+        }
+        setIsLoading(false);
     };
 
     return (

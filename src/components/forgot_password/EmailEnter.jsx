@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
 import LoadingSpinner from "../../util/LoadingSpinner";
+import { fogotPassword } from "../../services/landing/forgotPassword";
+import { toastError, toastSuccess } from "../../util/toat";
 
 const EmailEnter = ({ step, setStep, onEmailSubmit, email: parentEmail, setEmail: setParentEmail }) => {
     const [localEmail, setLocalEmail] = useState("");
@@ -9,22 +11,19 @@ const EmailEnter = ({ step, setStep, onEmailSubmit, email: parentEmail, setEmail
     const [remaining, setRemaining] = useState(30);
     const [isLoading, setIsLoading] = useState(false);
 
-    const sendData = () => {
+    const sendData = async () => {
         if (!email.trim()) {
             alert("Please enter your email address");
             return;
         }
         setIsLoading(true);
-
-        setTimeout(() => {
-            console.log("Password reset code sent to:", email);
-            setIsLoading(false);
-            if (onEmailSubmit) {
-                onEmailSubmit(email);
-            }
+        const { code, message, status, data } = await fogotPassword({ email });
+        if (code === 0) {
+            toastSuccess(message);
             setStep(2);
-            setRemaining(30);
-        }, 1500);
+        } else {
+            toastError(message);
+        }
     };
 
     useEffect(() => {
