@@ -71,20 +71,25 @@ const VerifyOtp = ({ setStep, email, onSuccess, seSignUpStep, step }) => {
         }
         try {
             console.log("Verifying OTP:", otpValue, "for:", resolvedEmail);
-            const { code, message, status, data } = await verifyOtp(otpSubmit);
-            setIsLoading(false)
-
-            if (code == 0) {
-                if (step === 2) {
-                    toastSuccess(status + `\n` + message)
-                    setStep(3);
+            try {
+                const { code, message, status, data } = await verifyOtp(otpSubmit);
+                if (code == 0) {
+                    if (step === 2) {
+                        toastSuccess(status + `\n` + message)
+                        setStep(3);
+                    } else {
+                        console.log(data);
+                        const role = data.role.toLowerCase();
+                        navigate(`/${role}`)
+                    }
                 } else {
-                    console.log(data);
-                    const role = data.role.toLowerCase();
-                    navigate(`/${role}`)
+                    toastError(status + `\n` + message)
                 }
-            } else {
-                toastError(status + `\n` + message)
+            } catch (error) {
+                console.error(error);
+                console.error(error.respnse)
+            } finally {
+                setIsLoading(false)
             }
             // console.log(data);
             // If an onSuccess callback was passed from parent (e.g., SignupContainer)

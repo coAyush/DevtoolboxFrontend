@@ -17,12 +17,20 @@ const EmailEnter = ({ step, setStep, onEmailSubmit, email: parentEmail, setEmail
             return;
         }
         setIsLoading(true);
-        const { code, message, status, data } = await fogotPassword({ email });
-        if (code === 0) {
-            toastSuccess(message);
-            setStep(2);
-        } else {
-            toastError(message);
+        try {
+            const { code, message, status, data } = await fogotPassword({ email });
+            if (code === 0) {
+                toastSuccess(message);
+                setStep(2);
+            } else {
+                toastError(message);
+            }
+        } catch (error) {
+            console.error(error);
+            console.error(error.response);
+            toastError("An error occurred while sending verification code");
+        } finally {
+            setIsLoading(false);
         }
     };
 

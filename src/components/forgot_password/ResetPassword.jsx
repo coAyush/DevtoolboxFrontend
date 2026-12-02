@@ -43,15 +43,22 @@ const ResetPassword = ({ step, setStep, email, onBack }) => {
             newPassword: password,
             confirmPassword: retyped
         }
-        const { code, message, status, data } = await passwordReset(detail);
-        console.log(code + "\n" + message);
-        if (code === 0) {
-            toastSuccess("Password reset successfull" + "\n" + "Navigating to login page");
-            navigate("/login");
-        } else {
-            toastError(message);
+        try {
+            const { code, message, status, data } = await passwordReset(detail);
+            console.log(code + "\n" + message);
+            if (code === 0) {
+                toastSuccess("Password reset successfull" + "\n" + "Navigating to login page");
+                navigate("/login");
+            } else {
+                toastError(message);
+            }
+        } catch (error) {
+            console.error(error);
+            console.error(error.response);
+            toastError("An error occurred while resetting password");
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
     };
 
     return (
